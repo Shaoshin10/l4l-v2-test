@@ -27,6 +27,6 @@ export function remove(table,filters){return request('/rest/v1/'+table+'?'+new U
 export function changePassword(currentPassword,password){return request('/auth/v1/user',{method:'PUT',body:{current_password:currentPassword,password}})}
 export function confirmPasswordChange(){return request('/rest/v1/rpc/l4l_confirm_password_change',{method:'POST',body:{}})}
 
-export function complaintStaff(){return request('/rest/v1/rpc/l4l_complaint_staff',{method:'POST',body:{}})}
-export function sendComplaint(target,body,anonymous){return request('/rest/v1/rpc/l4l_send_complaint',{method:'POST',body:{p_target:target,p_body:body,p_anonymous:anonymous}})}
-export function complaintInbox(limit=0,offset=0){return request('/rest/v1/rpc/l4l_complaint_inbox',{method:'POST',body:{p_limit:limit,p_offset:offset}})}
+export function sendIdea(subject,body,anonymous){return request('/rest/v1/rpc/l4l_idea_send',{method:'POST',body:{p_subject:subject,p_body:body,p_anonymous:anonymous}})}
+export function ideaInbox(limit=0,offset=0){return request('/rest/v1/rpc/l4l_idea_inbox',{method:'POST',body:{p_limit:limit,p_offset:offset}})}
+export function openIdea(id){return request('/rest/v1/rpc/l4l_idea_open',{method:'POST',body:{p_id:id}})}
